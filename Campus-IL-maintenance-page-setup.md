@@ -20,19 +20,19 @@ To activate the maintenance page, follow these steps:
 * On the "Objects" tab
   * click "Upload"
   * scroll to "Files and folders" and click "Add files"
-  * create an `index.html` file (example linked below)
+  * create an `index.html` file ([example](#example-maintenance-page) given below)
   * click upload
 * Create a new CloudFront distribution
-  * For CNAMEs, list all CNAMEs required for the maintenance page (ex: courses.campus.gov.il, preview.campus.gov.il, studio.campus.gov.il) separated by new line
-  * For certificate find the currently used cert in AWS (for example by checking the CloudFront distribution used for courses.campus.gov.il)
+  * For CNAMEs, list all the ones required for the maintenance page (ex: courses.campus.gov.il, preview.campus.gov.il, studio.campus.gov.il) separated by a new line
+  * For the certificate field find the currently used cert in AWS (for example by checking the CloudFront distribution used for courses.campus.gov.il)
   * Save the CloudFront distribution
 
 At this point, the bucket should be accessible publicly (by navigating to the CloudFront endpoint). The next step is to redirect the Load Balancer traffic to the CloudFront distribution:
 
-* In Route53 find the campus.gov.il zone
-* Find the DNS records, you would like to set the maintenance page for
-* Click "edit" on the record, disable "Alias" and set record type to CNAME. For value give the CloudFront distribution domain
-* Validate the maintenance page is loaded when requesting the desired page
+* In Route53 find the campus.gov.il zone.
+* Find the DNS records you would like to set the maintenance page for.
+* Click "edit" on the record, disable "Alias" and set record type to CNAME. Set the CloudFront distribution domain as the value.
+* Validate the maintenance page loads when requesting the desired page.
   
 ### Example bucket policy
 
